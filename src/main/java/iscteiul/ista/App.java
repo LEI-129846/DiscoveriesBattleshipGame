@@ -1,23 +1,13 @@
 package iscteiul.ista;
 
-import iscteiul.ista.battleship.Fleet;
 import iscteiul.ista.battleship.Tasks;
 
-/**
- * @author britoeabreu
- * @author adrianolopes
- * @author miguelgoulao
- */
-public class App
-{
-    public static void main( String[] args )
-    {
-
-        System.out.printf("\n***  Battleship Game ***\n");
-
-        // Tasks.taskA();
-        Tasks.taskB();
-        //	Tasks.taskC();
-        //	Tasks.taskD();
+public class App {
+    public static void main(String[] args) {
+        if (args.length > 0 && "--cli".equals(args[0])) {
+            Tasks.taskB();
+            return;
+        }
+        WebServer.start();
     }
 }
