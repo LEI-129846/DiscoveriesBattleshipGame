@@ -1,5 +1,10 @@
 # Battleship
 
+## Aplicação Online (SnapDeploy)
+
+Jogue diretamente no navegador através do URL público: **[https://battleship-game-84ef7.containers.snapdeploy.app](https://battleship-game-84ef7.containers.snapdeploy.app)**
+
+
 ## Índice
 
 - [Membros do Grupo](#membros-do-grupo )
