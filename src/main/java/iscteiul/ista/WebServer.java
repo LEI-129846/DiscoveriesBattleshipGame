@@ -22,15 +22,20 @@ public final class WebServer {
     private WebServer() {
     }
 
-    public static void start() {
+    public static HttpServer start() {
         int port = Integer.parseInt(System.getenv().getOrDefault("PORT", "3000"));
+        return start(port);
+    }
+
+    public static HttpServer start(int port) {
         try {
-            HttpServer server = HttpServer.create(new InetSocketAddress("0.0.0.0", port), 0);
+            HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
             server.createContext("/", WebServer::handleIndex);
             server.createContext("/play", WebServer::handlePlay);
             server.setExecutor(null);
             server.start();
-            LOGGER.info("Battleship Web Server ativo na porta {}", port);
+            LOGGER.info("Battleship Web Server ativo na porta {}", server.getAddress().getPort());
+            return server;
         } catch (IOException e) {
             throw new IllegalStateException("Falha ao iniciar servidor HTTP na porta " + port, e);
         }
