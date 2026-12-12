@@ -16,50 +16,23 @@
       --border: #e2e8f0;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.65;
     }
-
     header {
       background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
       color: #ffffff;
       padding: 3rem 1.5rem 2.5rem;
       text-align: center;
     }
-
-    header h1 {
-      font-size: 2.35rem;
-      letter-spacing: -0.02em;
-      margin-bottom: 0.5rem;
-    }
-
-    header p {
-      max-width: 680px;
-      margin: 0 auto 1.5rem;
-      color: #dbeafe;
-      font-size: 1.05rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem;
-    }
-
+    header h1 { font-size: 2.35rem; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+    header p { max-width: 680px; margin: 0 auto 1.5rem; color: #dbeafe; font-size: 1.05rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
     .btn {
       display: inline-block;
       padding: 0.6rem 1.15rem;
@@ -67,24 +40,13 @@
       text-decoration: none;
       font-weight: 600;
       font-size: 0.92rem;
-      transition: transform 0.15s ease, background-color 0.15s ease;
     }
-
-    .btn:hover {
-      transform: translateY(-1px);
-    }
-
-    .btn-primary {
-      background-color: #ffffff;
-      color: var(--primary);
-    }
-
+    .btn-primary { background-color: #ffffff; color: var(--primary); }
     .btn-secondary {
       background-color: rgba(255, 255, 255, 0.14);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.3);
     }
-
     nav.toc {
       background-color: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -92,7 +54,6 @@
       top: 0;
       z-index: 10;
     }
-
     nav.toc ul {
       max-width: 960px;
       margin: 0 auto;
@@ -103,19 +64,8 @@
       justify-content: center;
       gap: 0.5rem 1.25rem;
     }
-
-    nav.toc a {
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-
-    nav.toc a:hover {
-      color: var(--accent);
-      text-decoration: underline;
-    }
-
+    nav.toc a { color: var(--primary); text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    nav.toc a:hover { color: var(--accent); text-decoration: underline; }
     main {
       max-width: 960px;
       margin: 2rem auto;
@@ -124,7 +74,6 @@
       flex-direction: column;
       gap: 1.75rem;
     }
-
     section.card {
       background-color: var(--surface);
       border: 1px solid var(--border);
@@ -132,7 +81,6 @@
       padding: 1.75rem;
       box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
     }
-
     section.card h2 {
       color: var(--primary);
       font-size: 1.45rem;
@@ -140,7 +88,6 @@
       padding-bottom: 0.5rem;
       border-bottom: 2px solid var(--bg);
     }
-
     .badge {
       display: inline-block;
       background-color: #e0f2fe;
@@ -151,109 +98,31 @@
       border-radius: 999px;
       margin-bottom: 1rem;
     }
-
-    .table-wrapper {
-      width: 100%;
-      overflow-x: auto;
-      margin-bottom: 1rem;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 520px;
-      font-size: 0.95rem;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 0.75rem 0.9rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    th {
-      background-color: #f8fafc;
-      color: var(--primary);
-      font-weight: 700;
-    }
-
-    tr:hover td {
-      background-color: #f8fafc;
-    }
-
-    td.num, th.num {
-      text-align: right;
-    }
-
-    p + p {
-      margin-top: 0.9rem;
-    }
-
-    ul.styled-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-    }
-
+    .table-wrapper { width: 100%; overflow-x: auto; margin-bottom: 1rem; }
+    table { width: 100%; border-collapse: collapse; min-width: 520px; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 0.75rem 0.9rem; border-bottom: 1px solid var(--border); }
+    th { background-color: #f8fafc; color: var(--primary); font-weight: 700; }
+    td.num, th.num { text-align: right; }
+    p + p { margin-top: 0.9rem; }
+    ul.styled-list { list-style: none; display: flex; flex-direction: column; gap: 0.85rem; }
     ul.styled-list li {
       padding: 0.85rem 1rem;
       background-color: #f8fafc;
       border-left: 4px solid var(--accent);
       border-radius: 6px;
     }
-
-    ul.styled-list a {
-      color: var(--primary-light);
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    ul.styled-list a:hover {
-      text-decoration: underline;
-    }
-
-    code {
-      background-color: #e2e8f0;
-      padding: 0.15rem 0.4rem;
-      border-radius: 4px;
-      font-size: 0.88em;
-    }
-
-    footer {
-      text-align: center;
-      padding: 2rem 1rem 3rem;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    footer a {
-      color: var(--primary-light);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-
+    ul.styled-list a { color: var(--primary-light); font-weight: 700; text-decoration: none; }
+    code { background-color: #e2e8f0; padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.88em; }
+    footer { text-align: center; padding: 2rem 1rem 3rem; color: var(--muted); font-size: 0.9rem; }
+    footer a { color: var(--primary-light); text-decoration: none; font-weight: 600; }
     @media (max-width: 600px) {
-      header {
-        padding: 2.25rem 1rem 2rem;
-      }
-
-      header h1 {
-        font-size: 1.85rem;
-      }
-
-      section.card {
-        padding: 1.25rem;
-      }
+      header { padding: 2.25rem 1rem 2rem; }
+      header h1 { font-size: 1.85rem; }
+      section.card { padding: 1.25rem; }
     }
   </style>
 </head>
 <body>
-
   <header>
     <h1>Battleship — Descobrimentos</h1>
     <p>Adaptação das regras tradicionais da Batalha Naval a um cenário histórico baseado nos Descobrimentos Portugueses.</p>
@@ -289,30 +158,10 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>Engenharia Informática</td>
-              <td class="num">129884</td>
-              <td>Joana Pires</td>
-              <td>LEI-129884</td>
-            </tr>
-            <tr>
-              <td>Engenharia Informática</td>
-              <td class="num">129846</td>
-              <td>Inês Marchante</td>
-              <td>LEI-129846 e InesLMarchante</td>
-            </tr>
-            <tr>
-              <td>Engenharia Informática</td>
-              <td class="num">129866</td>
-              <td>Maria Inês Rodrigues</td>
-              <td>LEI-129866 e ist109721</td>
-            </tr>
-            <tr>
-              <td>Engenharia Informática</td>
-              <td class="num">131589</td>
-              <td>Gonçalo Gonçalves</td>
-              <td>LEI-131589 e mambogamer13</td>
-            </tr>
+            <tr><td>Engenharia Informática</td><td class="num">129884</td><td>Joana Pires</td><td>LEI-129884</td></tr>
+            <tr><td>Engenharia Informática</td><td class="num">129846</td><td>Inês Marchante</td><td>LEI-129846 e InesLMarchante</td></tr>
+            <tr><td>Engenharia Informática</td><td class="num">129866</td><td>Maria Inês Rodrigues</td><td>LEI-129866 e ist109721</td></tr>
+            <tr><td>Engenharia Informática</td><td class="num">131589</td><td>Gonçalo Gonçalves</td><td>LEI-131589 e mambogamer13</td></tr>
           </tbody>
         </table>
       </div>
@@ -332,41 +181,11 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>Porta-aviões</td>
-              <td>Galeão</td>
-              <td>Galleon</td>
-              <td class="num">5</td>
-              <td class="num">1</td>
-            </tr>
-            <tr>
-              <td>Navio de 4 canhões</td>
-              <td>Fragata</td>
-              <td>Frigate</td>
-              <td class="num">4</td>
-              <td class="num">1</td>
-            </tr>
-            <tr>
-              <td>Navio de 3 canhões</td>
-              <td>Nau</td>
-              <td>Carrack</td>
-              <td class="num">3</td>
-              <td class="num">2</td>
-            </tr>
-            <tr>
-              <td>Navio de 2 canhões</td>
-              <td>Caravela</td>
-              <td>Caravel</td>
-              <td class="num">2</td>
-              <td class="num">3</td>
-            </tr>
-            <tr>
-              <td>Submarino</td>
-              <td>Barca</td>
-              <td>Barge</td>
-              <td class="num">1</td>
-              <td class="num">4</td>
-            </tr>
+            <tr><td>Porta-aviões</td><td>Galeão</td><td>Galleon</td><td class="num">5</td><td class="num">1</td></tr>
+            <tr><td>Navio de 4 canhões</td><td>Fragata</td><td>Frigate</td><td class="num">4</td><td class="num">1</td></tr>
+            <tr><td>Navio de 3 canhões</td><td>Nau</td><td>Carrack</td><td class="num">3</td><td class="num">2</td></tr>
+            <tr><td>Navio de 2 canhões</td><td>Caravela</td><td>Caravel</td><td class="num">2</td><td class="num">3</td></tr>
+            <tr><td>Submarino</td><td>Barca</td><td>Barge</td><td class="num">1</td><td class="num">4</td></tr>
           </tbody>
         </table>
       </div>
@@ -391,36 +210,20 @@
     <section id="links" class="card">
       <h2>Links</h2>
       <ul class="styled-list">
-        <li>
-          <a href="https://pt.wikipedia.org/wiki/Gale%C3%A3o" target="_blank" rel="noopener">Galeão</a>: O maior navio da frota, ocupando 5 quadrados na grelha. Eram embarcações fortemente armadas usadas para guerra e comércio.
-        </li>
-        <li>
-          <a href="https://pt.wikipedia.org/wiki/Fragata" target="_blank" rel="noopener">Fragata</a>: Navio de guerra rápido que ocupa 4 quadrados.
-        </li>
-        <li>
-          <a href="https://pt.wikipedia.org/wiki/Nau" target="_blank" rel="noopener">Nau</a>: Embarcação de grande porte que ocupa 3 quadrados, fundamental nas antigas carreiras da Índia.
-        </li>
-        <li>
-          <a href="https://pt.wikipedia.org/wiki/Caravela" target="_blank" rel="noopener">Caravela</a>: Ocupa 2 quadrados. Um navio rápido e de fácil manobra (famoso pelas velas latinas), ideal para as viagens de exploração costeira.
-        </li>
-        <li>
-          <a href="https://pt.wikipedia.org/wiki/Barca" target="_blank" rel="noopener">Barca</a>: O navio de menor dimensão, ocupando apenas 1 quadrado, utilizado sobretudo para navegação costeira ou em águas rasas.
-        </li>
+        <li><a href="https://pt.wikipedia.org/wiki/Gale%C3%A3o" target="_blank" rel="noopener">Galeão</a>: O maior navio da frota, ocupando 5 quadrados na grelha. Eram embarcações fortemente armadas usadas para guerra e comércio.</li>
+        <li><a href="https://pt.wikipedia.org/wiki/Fragata" target="_blank" rel="noopener">Fragata</a>: Navio de guerra rápido que ocupa 4 quadrados.</li>
+        <li><a href="https://pt.wikipedia.org/wiki/Nau" target="_blank" rel="noopener">Nau</a>: Embarcação de grande porte que ocupa 3 quadrados, fundamental nas antigas carreiras da Índia.</li>
+        <li><a href="https://pt.wikipedia.org/wiki/Caravela" target="_blank" rel="noopener">Caravela</a>: Ocupa 2 quadrados. Um navio rápido e de fácil manobra (famoso pelas velas latinas), ideal para as viagens de exploração costeira.</li>
+        <li><a href="https://pt.wikipedia.org/wiki/Barca" target="_blank" rel="noopener">Barca</a>: O navio de menor dimensão, ocupando apenas 1 quadrado, utilizado sobretudo para navegação costeira ou em águas rasas.</li>
       </ul>
     </section>
 
     <section id="resposta-pergunta-6" class="card">
       <h2>Resposta à pergunta 6 do subcapítulo E</h2>
       <ul class="styled-list">
-        <li>
-          <strong>Como assumir a User Story:</strong> Para me atribuir uma tarefa após a reunião diária de Scrum, devo aceder à secção <em>Assignees</em> na barra lateral direita e clicar em <em>assign yourself</em>. Caso a equipa esteja a usar um quadro (<em>Projects</em>), devo também mover este Issue para a coluna <em>In Progress</em>.
-        </li>
-        <li>
-          <strong>Como indicar que já foi implementada:</strong> A forma correta é associar este Issue ao Pull Request da funcionalidade. Para isso, coloco uma palavra-chave na descrição do PR (por exemplo, <code>Closes #numero_do_issue</code> ou <code>Resolves #numero_do_issue</code>). Quando o PR for aprovado e feito o merge, o GitHub fecha este Issue automaticamente.
-        </li>
-        <li>
-          <strong>O que fazer se o Product Owner desistir da User Story:</strong> O Issue não deve ser apagado. O procedimento correto é clicar na seta ao lado do botão de fechar no final desta página e selecionar a opção <em>Close as not planned</em>, adicionando um breve comentário a documentar o motivo da decisão do Product Owner.
-        </li>
+        <li><strong>Como assumir a User Story:</strong> Para me atribuir uma tarefa após a reunião diária de Scrum, devo aceder à secção <em>Assignees</em> na barra lateral direita e clicar em <em>assign yourself</em>. Caso a equipa esteja a usar um quadro (<em>Projects</em>), devo também mover este Issue para a coluna <em>In Progress</em>.</li>
+        <li><strong>Como indicar que já foi implementada:</strong> A forma correta é associar este Issue ao Pull Request da funcionalidade. Para isso, coloco uma palavra-chave na descrição do PR (por exemplo, <code>Closes #numero_do_issue</code> ou <code>Resolves #numero_do_issue</code>). Quando o PR for aprovado e feito o merge, o GitHub fecha este Issue automaticamente.</li>
+        <li><strong>O que fazer se o Product Owner desistir da User Story:</strong> O Issue não deve ser apagado. O procedimento correto é clicar na seta ao lado do botão de fechar no final desta página e selecionar a opção <em>Close as not planned</em>, adicionando um breve comentário a documentar o motivo da decisão do Product Owner.</li>
       </ul>
     </section>
   </main>
@@ -428,6 +231,5 @@
   <footer>
     <p>Engenharia de Software — ISCTE-IUL &bull; <a href="./apidocs/index.html">Ver Javadoc</a> &bull; <a href="https://hub.docker.com/r/inesmarchante/battleship-game" target="_blank" rel="noopener">Imagem Docker Hub</a></p>
   </footer>
-
 </body>
 </html>
