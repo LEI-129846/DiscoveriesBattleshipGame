@@ -12,8 +12,12 @@ import java.io.PrintStream;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.NoSuchElementException;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public final class WebServer {
+
+    private static final Logger LOGGER = LogManager.getLogger(WebServer.class);
 
     private WebServer() {
     }
@@ -26,7 +30,7 @@ public final class WebServer {
             server.createContext("/play", WebServer::handlePlay);
             server.setExecutor(null);
             server.start();
-            System.out.println("Battleship Web Server ativo na porta " + port);
+            LOGGER.info("Battleship Web Server ativo na porta {}", port);
         } catch (IOException e) {
             throw new IllegalStateException("Falha ao iniciar servidor HTTP na porta " + port, e);
         }
