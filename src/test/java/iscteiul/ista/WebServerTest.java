@@ -1,13 +1,17 @@
 package iscteiul.ista;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import com.sun.net.httpserver.HttpServer;
+import java.io.ByteArrayInputStream;
+import java.io.InputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.NoSuchElementException;
 import org.junit.jupiter.api.Test;
 
 class WebServerTest {
@@ -18,6 +22,8 @@ class WebServerTest {
         int port = server.getAddress().getPort();
         HttpClient client = HttpClient.newHttpClient();
         try {
+            assertThrows(IllegalStateException.class, () -> WebServer.start(port));
+
             HttpResponse<String> indexRes = client.send(
                     HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/")).GET().build(),
                     HttpResponse.BodyHandlers.ofString());
@@ -37,7 +43,28 @@ class WebServerTest {
             assertEquals(200, postPlayRes.statusCode());
             assertTrue(postPlayRes.body().contains("Entrada incompleta"));
         } finally {
-            server.stop(0);
+            WebServer.stop();
+            WebServer.stop();
+        }
+    }
+
+    @Test
+    void testAppEntryPoints() {
+        System.setProperty("PORT", "0");
+        try {
+            App.main(new String[]{});
+        } finally {
+            WebServer.stop();
+            System.clearProperty("PORT");
+        }
+
+        InputStream originalIn = System.in;
+        try {
+            System.setIn(new ByteArrayInputStream(new byte[0]));
+            String[] cliArgs = new String[]{"--cli"};
+            assertThrows(NoSuchElementException.class, () -> App.main(cliArgs));
+        } finally {
+            System.setIn(originalIn);
         }
     }
 }

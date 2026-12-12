@@ -18,26 +18,35 @@ import org.apache.logging.log4j.Logger;
 public final class WebServer {
 
     private static final Logger LOGGER = LogManager.getLogger(WebServer.class);
+    private static HttpServer activeServer;
 
     private WebServer() {
     }
 
-    public static HttpServer start() {
-        int port = Integer.parseInt(System.getenv().getOrDefault("PORT", "3000"));
-        return start(port);
+    public static synchronized HttpServer start() {
+        String portValue = System.getProperty("PORT", System.getenv().getOrDefault("PORT", "3000"));
+        return start(Integer.parseInt(portValue));
     }
 
-    public static HttpServer start(int port) {
+    public static synchronized HttpServer start(int port) {
         try {
             HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
             server.createContext("/", WebServer::handleIndex);
             server.createContext("/play", WebServer::handlePlay);
             server.setExecutor(null);
             server.start();
+            activeServer = server;
             LOGGER.info("Battleship Web Server ativo na porta {}", server.getAddress().getPort());
             return server;
         } catch (IOException e) {
             throw new IllegalStateException("Falha ao iniciar servidor HTTP na porta " + port, e);
+        }
+    }
+
+    public static synchronized void stop() {
+        if (activeServer != null) {
+            activeServer.stop(0);
+            activeServer = null;
         }
     }
 
